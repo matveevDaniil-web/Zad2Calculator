@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простой калькулятор</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #calculator {
+            margin-bottom: 20px;
+        }
+        #history {
+            margin-top: 20px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="calculator">
+    <input type="text" id="input" readonly>
+    <div>
+        <button onclick="appendToInput('7')">7</button>
+        <button onclick="appendToInput('8')">8</button>
+        <button onclick="appendToInput('9')">9</button>
+        <button onclick="appendToInput('/')">/</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('4')">4</button>
+        <button onclick="appendToInput('5')">5</button>
+        <button onclick="appendToInput('6')">6</button>
+        <button onclick="appendToInput('*')">*</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('1')">1</button>
+        <button onclick="appendToInput('2')">2</button>
+        <button onclick="appendToInput('3')">3</button>
+        <button onclick="appendToInput('-')">-</button>
+    </div>
+    <div>
+        <button onclick="appendToInput('0')">0</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="appendToInput('+')">+</button>
+    </div>
+</div>
+
+<div id="history"></div>
+
+<script>
+    function appendToInput(value) {
+        const inputField = document.getElementById('input');
+        inputField.value += value;
+    }
+
+    function calculate() {
+        const inputField = document.getElementById('input');
+        const expression = inputField.value;
+        
+        try {
+            const result = eval(expression); // мы используем eval здесь для простоты
+            addToHistory(`${expression} = ${result}`);
+            inputField.value = result;
+        } catch (error) {
+            alert('Ошибка в выражении');
+        }
+    }
+
+    function addToHistory(entry) {
+        const historyDiv = document.getElementById('history');
+        const historyEntry = document.createElement('div');
+        historyEntry.textContent = entry;
+        historyDiv.appendChild(historyEntry);
+    }
+</script>
+
+</body>
+</html>
